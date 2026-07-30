@@ -1,0 +1,628 @@
+/* ==========================================
+   1. SISTEMA DE TEMAS E VARIÁVEIS
+   ========================================== */
+
+/* TEMA PADRÃO: DARK GOLD */
+:root {
+    --bg-main: #080808;
+    --bg-card: #121212;
+    --primary: #d4af37;        /* Dourado Metálico */
+    --primary-light: #f3e5ab;
+    --text-title: #f3e5ab;
+    --text-body: #f0f0f0;
+    --text-muted: #a0a0a0;
+    --border-color: rgba(212, 175, 55, 0.4);
+    --btn-bg: #d4af37;
+    --btn-text: #000000;
+    --overlay-hero: rgba(0, 0, 0, 0.45); /* Sombra escura suave sobre o vídeo */
+    --font-titles: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* TEMA ALTERNATIVO: WHITE PINK */
+body.theme-white-pink {
+    --bg-main: #ffffff;
+    --bg-card: #fcf6f8;
+    --primary: #e85285;        /* Pink Marcante */
+    --primary-light: #f7a8c4;
+    --text-title: #e85285;      /* Títulos em Pink */
+    --text-body: #111111;       /* Textos Pretos */
+    --text-muted: #555555;
+    --border-color: rgba(232, 82, 133, 0.4);
+    --btn-bg: #e85285;
+    --btn-text: #ffffff;
+    --overlay-hero: rgba(0, 0, 0, 0.45); /* Hero sempre escura */
+}
+
+/* REGRAS ESPECÍFICAS DA HERO (VÍDEO ESCURO E TEXTO VISÍVEL) */
+.hero {
+    background-color: #000000 !important;
+}
+
+.hero .hero__title {
+    color: #ffffff !important;
+}
+
+.hero .hero__subtitle {
+    color: #e0e0e0 !important;
+}
+
+.hero .badge {
+    color: var(--primary) !important;
+}
+
+/* RESET GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    overflow: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ==========================================
+   2. SCROLL SNAP CONTAINER
+   ========================================== */
+.snap-container {
+    height: 100vh;
+    width: 100vw;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.snap-slide {
+    height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5vw;
+    background-color: var(--bg-main);
+    overflow: hidden;
+    transition: background-color 0.4s ease;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+}
+
+/* ==========================================
+   3. BOTÃO FIXO DE TROCA DE TEMA
+   ========================================== */
+.theme-toggle-btn {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    background-color: var(--bg-card);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   4. TIPOGRAFIA E BOTÕES ARREDONDADOS
+   ========================================== */
+.section-title, .hero__title, .footer__brand, .info-card h4 {
+    font-family: var(--font-titles);
+    color: var(--text-title);
+    transition: color 0.4s ease;
+}
+
+.section-title {
+    font-size: 3.2rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.section-desc, .hero__subtitle, .footer__subtitle, .info-card p {
+    color: var(--text-body);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    transition: color 0.4s ease;
+}
+
+.badge, .tag, .highlight-num, .link-theme {
+    color: var(--primary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: color 0.4s ease;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 16px 38px;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-border {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    border-radius: 30px;
+}
+
+.btn-border:hover {
+    background-color: var(--primary);
+    color: var(--btn-text);
+}
+
+/* ==========================================
+   5. SLIDE 1: HERO SECTION (CONTROLE DE VÍDEOS)
+   ========================================== */
+.hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero__video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    transform: translate(-50%, -50%);
+    object-fit: cover !important;
+    object-position: center;
+    z-index: 1;
+}
+
+/* No computador: exibe o horizontal e oculta o do mobile */
+.hero__video--desktop {
+    display: block !important;
+}
+
+.hero__video--mobile {
+    display: none !important;
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-hero);
+    z-index: 2;
+    transition: background-color 0.4s ease;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    max-width: 800px;
+}
+
+.hero__title {
+    font-size: 4.2rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 15px 0 20px 0;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    text-align: center;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   6. SLIDE 2: MOSAICO O STUDIO
+   ========================================== */
+.about__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about__highlights {
+    display: flex;
+    gap: 40px;
+    margin-top: 35px;
+}
+
+.highlight-num {
+    font-family: var(--font-titles);
+    font-size: 2.8rem;
+    display: block;
+    line-height: 1;
+}
+
+.about__mosaic {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 15px;
+    height: 70vh;
+    max-height: 520px;
+    width: 100%;
+}
+
+.mosaic__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.3s ease;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.mosaic__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mosaic__item--main {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+}
+
+.mosaic__item--sub1 {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.mosaic__item--sub2 {
+    grid-row: 2;
+    grid-column: 2;
+}
+
+.mosaic__item:hover {
+    z-index: 10;
+    transform: scale(1.05) translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.mosaic__item:hover img {
+    transform: scale(1.08);
+}
+
+/* ==========================================
+   7. SLIDES 3 E 4: GALERIAS DE SERVIÇOS
+   ========================================== */
+.service__wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.reverse .service__wrapper {
+    direction: rtl;
+}
+
+.reverse .service__info {
+    direction: ltr;
+}
+
+.service__gallery {
+    position: relative;
+    height: 70vh;
+    max-height: 520px;
+    width: 100%;
+}
+
+.lightbox-img {
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease, z-index 0.3s ease;
+}
+
+.img-hero {
+    width: 85%;
+    height: 90%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    position: relative;
+    z-index: 1;
+}
+
+.img-hero:hover {
+    z-index: 10;
+    transform: scale(1.03);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.img-detail {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 55%;
+    height: 55%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.img-detail:hover {
+    z-index: 11;
+    transform: scale(1.06) translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.service__list {
+    list-style: none;
+    margin: 25px 0 35px 0;
+}
+
+.service__list li {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 24px;
+}
+
+.service__list li::before {
+    content: "•";
+    color: var(--primary);
+    font-size: 1.4rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+    transition: color 0.4s ease;
+}
+
+/* ==========================================
+   8. MODAL LIGHTBOX
+   ========================================== */
+.image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.image-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    max-width: 85vw;
+    max-height: 85vh;
+    border-radius: 12px;
+    border: 3px solid var(--primary);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    object-fit: contain;
+}
+
+.image-modal.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 3rem;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: sans-serif;
+    line-height: 1;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: var(--primary);
+    transform: scale(1.2);
+}
+
+/* ==========================================
+   9. RODAPÉ DESKTOP
+   ========================================== */
+.footer__content {
+    text-align: center;
+    max-width: 800px;
+}
+
+.footer__brand {
+    font-size: 3.8rem;
+    letter-spacing: 3px;
+}
+
+.footer__info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.btn-full {
+    width: 100%;
+    max-width: 450px;
+}
+
+.footer__copyright {
+    margin-top: 50px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer__copyright strong {
+    color: var(--primary);
+}
+
+/* ==========================================
+   10. REGRAS EXCLUSIVAS DO MOBILE (< 768px)
+   ========================================== */
+@media (max-width: 768px) {
+    /* Esconde o vídeo do computador e ativa o vídeo vertical (lustre) no mobile */
+    .hero__video--desktop {
+        display: none !important;
+    }
+
+    .hero__video--mobile {
+        display: block !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        object-fit: cover !important;
+        object-position: center !important;
+    }
+
+    /* Redimensionamento tipográfico no celular */
+    .hero__title { font-size: 2.3rem; margin: 10px 0; }
+    .section-title { font-size: 1.7rem; margin-bottom: 10px; }
+    .section-desc { font-size: 0.85rem; line-height: 1.5; }
+    .footer__brand { font-size: 2.2rem; }
+
+    /* Ajuste fino nos tamanhos de container no mobile */
+    .snap-slide {
+        padding: 50px 20px 20px 20px !important;
+        align-items: center !important;
+    }
+
+    .about__grid, .service__wrapper, .footer__info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .reverse .service__wrapper {
+        direction: ltr;
+    }
+
+    /* Mosaico ajustado para caber na tela sem estourar 100vh */
+    .about__mosaic {
+        height: 180px !important;
+        gap: 8px;
+    }
+
+    /* Galeria de serviços compacta no celular */
+    .service__gallery {
+        height: 160px !important;
+    }
+
+    .img-hero {
+        width: 80%;
+        height: 100%;
+    }
+
+    .img-detail {
+        width: 45%;
+        height: 65%;
+    }
+
+    .about__highlights {
+        margin-top: 10px;
+        gap: 20px;
+    }
+
+    .highlight-num {
+        font-size: 1.8rem;
+    }
+
+    .service__list {
+        margin: 10px 0 15px 0;
+    }
+
+    .service__list li {
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+    }
+
+    /* Botão fixo no topo */
+    .theme-toggle-btn {
+        top: 15px;
+        right: 15px;
+        font-size: 0.65rem;
+        padding: 6px 14px;
+    }
+
+    .btn-primary, .btn-border {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+        font-size: 0.75rem;
+    }
+
+    .footer__info-grid {
+        margin: 20px 0;
+    }
+
+    .footer__copyright {
+        margin-top: 20px;
+    }
+}
