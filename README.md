@@ -42,5 +42,4 @@ To run this project locally on your machine:
 
 Developed by Paulo Anjos
 - GitHub: https://github.com/aizythecoder
-- Instagram: https://instagram.com/real7p_
-- WhatsApp: https://wa.me/5511957246640
+
